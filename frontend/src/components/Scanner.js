@@ -29,9 +29,7 @@ import {
 import {
   PlayArrow as PlayIcon,
   Stop as StopIcon,
-  Settings as SettingsIcon,
   ExpandMore as ExpandMoreIcon,
-  Security as SecurityIcon,
   BugReport as BugIcon,
   Language as DnsIcon,
   Info as InfoIcon,
@@ -52,7 +50,7 @@ const Scanner = ({ showNotification }) => {
   const [target, setTarget] = useState('');
   const [scanType, setScanType] = useState('comprehensive');
   const [portRange, setPortRange] = useState('1-1000');
-  const [selectedScanTypes, setSelectedScanTypes] = useState(['subdomain', 'port', 'vuln']);
+  const [selectedScanTypes] = useState(['subdomain', 'port', 'vuln']);
   const [isScanning, setIsScanning] = useState(false);
 
   const handleStartScan = async () => {
@@ -110,14 +108,6 @@ const Scanner = ({ showNotification }) => {
     } finally {
       setIsScanning(false);
     }
-  };
-
-  const handleScanTypeToggle = (type) => {
-    setSelectedScanTypes(prev => 
-      prev.includes(type) 
-        ? prev.filter(t => t !== type)
-        : [...prev, type]
-    );
   };
 
   const tabLabels = [

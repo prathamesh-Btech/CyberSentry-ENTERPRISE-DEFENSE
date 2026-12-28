@@ -56,6 +56,17 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const logout = useCallback(() => {
+    try {
+      apiService.authLogout().catch(() => {});
+    } finally {
+      setApiAccessToken(null);
+      persistUser(null);
+      setToken(null);
+      setUser(null);
+    }
+  }, []);
+
   // Verify session on initial mount
   useEffect(() => {
     const initAuth = async () => {
@@ -67,18 +78,22 @@ export const AuthProvider = ({ children }) => {
         return;
       }
 
+      const hasCachedUser = Boolean(
+        localStorage.getItem(USER_STORAGE_KEY) || sessionStorage.getItem(USER_STORAGE_KEY)
+      );
+
       try {
         const response = await apiService.authGetMe();
         if (response && response.user) {
           setUser(response.user);
           setToken(currentToken);
           persistUser(response.user, !!localStorage.getItem(USER_STORAGE_KEY));
-        } else if (!user) {
+        } else if (!hasCachedUser) {
           logout();
         }
       } catch (err) {
         // Only log out on explicit 401 or when no local cached user exists
-        if (err?.response?.status === 401 || err?.status === 401 || (!user && !localStorage.getItem(USER_STORAGE_KEY))) {
+        if (err?.response?.status === 401 || err?.status === 401 || !hasCachedUser) {
           logout();
         }
       } finally {
@@ -87,7 +102,7 @@ export const AuthProvider = ({ children }) => {
     };
 
     initAuth();
-  }, []);
+  }, [logout]);
 
   const signin = async (credentials) => {
     const { account, password, rememberMe = true } = credentials;
@@ -114,17 +129,6 @@ export const AuthProvider = ({ children }) => {
     }
     throw new Error(response?.error || 'Failed to create account');
   };
-
-  const logout = useCallback(() => {
-    try {
-      apiService.authLogout().catch(() => {});
-    } finally {
-      setApiAccessToken(null);
-      persistUser(null);
-      setToken(null);
-      setUser(null);
-    }
-  }, []);
 
   const value = {
     user,

@@ -18,8 +18,7 @@ import {
   DialogContent,
   DialogActions,
   TextField,
-  Alert,
-  Tooltip as MuiTooltip
+  Alert
 } from '@mui/material';
 import {
   Security as SecurityIcon,
@@ -27,12 +26,10 @@ import {
   Dns as HostIcon,
   Hub as PortIcon,
   Shield as ShieldIcon,
-  TrendingUp as TrendingIcon,
   PlayArrow as PlayIcon,
   Visibility as ViewIcon,
   Add as AddIcon,
   Refresh as RefreshIcon,
-  Warning as WarningIcon,
   Computer as ComputerIcon,
   CheckCircle as CheckIcon
 } from '@mui/icons-material';
@@ -51,7 +48,6 @@ const SEVERITY_COLORS = {
 const Dashboard = ({ showNotification }) => {
   const { scanHistory, startScan, scanProgress } = useScan();
   const navigate = useNavigate();
-  const [statistics, setStatistics] = useState(null);
   const [projects, setProjects] = useState([]);
   const [newProjectDialog, setNewProjectDialog] = useState(false);
   const [newProject, setNewProject] = useState({ name: '', description: '', target: '' });
@@ -60,11 +56,10 @@ const Dashboard = ({ showNotification }) => {
   const loadDashboardData = useCallback(async () => {
     try {
       setLoading(true);
-      const [stats, projectsData] = await Promise.all([
+      const [, projectsData] = await Promise.all([
         apiService.getStatistics(),
         apiService.getProjects()
       ]);
-      setStatistics(stats);
       setProjects(projectsData);
     } catch (error) {
       showNotification('Failed to load dashboard data', 'error');

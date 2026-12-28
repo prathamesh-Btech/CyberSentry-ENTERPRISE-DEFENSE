@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Routes, Route, Navigate, useNavigate, useLocation, Outlet } from 'react-router-dom';
 import {
   AppBar,
@@ -14,7 +14,6 @@ import {
   ListItemText,
   ListItemButton,
   Divider,
-  useTheme,
   Alert,
   Snackbar,
   Chip,

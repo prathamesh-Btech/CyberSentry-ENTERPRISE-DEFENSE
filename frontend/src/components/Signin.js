@@ -12,7 +12,6 @@ import {
   Checkbox,
   Alert,
   Divider,
-  Chip,
   Grid,
   CircularProgress
 } from '@mui/material';
@@ -24,7 +23,6 @@ import {
   VisibilityOff as VisibilityOffIcon,
   Login as LoginIcon,
   VpnKey as KeyIcon,
-  ShieldOutlined as ShieldOutlineIcon,
   CheckCircleOutline as CheckIcon
 } from '@mui/icons-material';
 import { useNavigate, useLocation, Link as RouterLink } from 'react-router-dom';
