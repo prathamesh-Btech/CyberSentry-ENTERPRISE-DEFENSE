@@ -13,7 +13,7 @@ Use GitHub Issues. Please include:
 ## Development setup
 
 ```bash
-git clone https://github.com/prathamesh-Btech/CyberSentry.git
+git clone https://github.com/prathamesh-Btech/CyberSentry-ENTERPRISE-DEFENSE.git
 cd Network-Scanner
 python -m venv .venv
 source .venv/bin/activate
