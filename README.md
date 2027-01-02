@@ -1,7 +1,6 @@
 # CyberSentry 🛡️
 
 **Enterprise Vulnerability Assessment & Asset Intelligence Engine**  
-*RT-MSSU Capstone 2026–27 | Academic Research Lab*
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![React 18+](https://img.shields.io/badge/React-18+-61DAFB.svg?logo=react&logoColor=black)](https://reactjs.org/)
@@ -23,28 +22,24 @@
 ### 1. Centralized Threat Intelligence Dashboard
 Real-time visibility into active network assets, exposed services, aggregate threat scores (100/100 risk weighting), finding severity breakdown doughnut charts, top vulnerable hosts (`mssu.ac.in`, `amazon.com`), and service & port distributions.
 
-![Dashboard](docs/screenshots/dashboard.png)
 
 ---
 
 ### 2. Security Assessment Engine (Scanner)
 Unified scanning hub featuring an automated End-to-End Pipeline alongside targeted modules for Subdomain Discovery, Socket Port & Banner Scanning, Vulnerability Audits, DNS Reconnaissance, and WHOIS Intelligence with built-in presets (Localhost, Academic Target `mssu.ac.in`, Local Subnet `/24`) and Learning Mode.
 
-![Scanner](docs/screenshots/scanner.png)
 
 ---
 
 ### 3. Comprehensive Scan Results & Finding Tracker
 Filter, inspect, and drill down into discovered misconfigurations, open services, and critical CVEs with granular CVSS vectors and asset associations (`amazon.com`, `google.com`, `mssu.ac.in`).
 
-![Scan Results](docs/screenshots/results.png)
 
 ---
 
 ### 4. Executive Security Reports Hub
 Generate, archive, view, and export styled HTML and publication-ready PDF security audit reports.
 
-![Reports](docs/screenshots/reports.png)
 
 ---
 
@@ -193,7 +188,7 @@ python cli/network_scanner_cli.py report scan_results.json --format pdf
 ## 👥 Authors & Academic Credits
 
 - **Author / Lead Developer**: [Prathamesh More](https://github.com/prathamesh-Btech)
-- **Institution**: RT-MSSU Academic Research Lab | Capstone Project 2026–27
+- **Institution**: Capstone Project 2026–27
 - **GitHub**: [@prathamesh-Btech](https://github.com/prathamesh-Btech)
 - **Profile**: [https://github.com/prathamesh-Btech](https://github.com/prathamesh-Btech)
 
